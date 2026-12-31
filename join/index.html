@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#EAF2F3">
+<title>ترتيبات الزواج — شارك معنا</title>
+<meta property="og:title" content="ترتيبات الزواج — شارك معنا"><meta property="og:description" content="سجّل اسمك وأشّر على ما تتكفّل به">
+<meta property="og:image" content="https://alhakami54321.github.io/wedding/plan/icon-512.png">
+<link rel="icon" type="image/png" href="../plan/icon-192.png">
+<link rel="apple-touch-icon" href="../plan/icon-192.png">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../plan/plan.css?v=1">
+</head>
+<body>
+<div class="wrap" style="max-width:680px">
+  <div id="load" class="card" style="text-align:center">جارٍ الفتح…</div>
+  <div id="closed" class="card hidden" style="text-align:center"><h1>اكتمل التسجيل</h1><p>شكرًا لك. إن سجّلت من قبل فافتح الرابط من الجوال نفسه الذي سجّلت منه.</p></div>
+  <form id="reg" class="hidden" novalidate>
+    <h1>شاركنا ترتيبات الزواج</h1><div>اكتب اسمك وجوالك، وأشّر على ما تتكفّل به</div>
+    <div class="card"><label class="l" style="margin-top:0" for="nm">الاسم</label><input id="nm" type="text" maxlength="40" autocomplete="name" aria-describedby="e1"><div class="er" id="e1" aria-live="polite"></div>
+    <label class="l" style="margin-top:0" for="mb">الجوال</label><input id="mb" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" aria-describedby="e2"><div class="er" id="e2" aria-live="polite"></div><div class="hint">لا يراه إلا المتحكم بالترتيبات</div></div>
+    <h2 style="margin-top:20px">أستطيع التكفّل بـ</h2><div id="opts"></div>
+    <div class="er" id="e3" aria-live="polite" style="margin-top:10px"></div>
+    <button class="btn" id="go" style="width:100%;font-size:21px">سجّلني</button>
+  </form>
+  <div id="me" class="hidden"></div>
+</div>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+<script src="../plan/common.js?v=1"></script>
+<script src="join.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#EAF2F3">
+<title>ترتيبات الزواج — لوحة المتحكم</title><link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="../plan/icon-192.png">
+<link rel="apple-touch-icon" href="../plan/icon-192.png">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../plan/plan.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="card hidden" style="max-width:480px;margin:60px auto;text-align:center">
+    <h1>ترتيبات الزواج</h1><p>لوحة المتحكم، تُفتح بحساب صاحبها فقط</p>
+    <button class="btn" id="gin">دخول بحساب Google</button><div class="er" id="lerr" aria-live="polite"></div>
+  </div>
+  <div id="load" class="card" style="text-align:center">جارٍ الفتح…</div>
+  <div id="main" class="hidden">
+    <div class="top"><div><h1>ترتيبات الزواج</h1><div id="sub"></div><div class="net" id="net" aria-live="polite"></div></div>
+      <div class="bt"><button class="btn b-und" id="undo" disabled title="يعيد آخر خطوة نفّذتها كما كانت">تراجع</button><button class="btn b-nav" id="out" title="خروج من حسابك على هذا الجهاز">خروج</button></div></div>
+    <div class="tabs" id="tabs"></div>
+    <div id="view"></div>
+  </div>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+<script src="common.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email == 'alhakamik@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function person(uid) { return /databases/$(database)/documents/plan_people/$(uid); }
+    match /plan_config/main {
+      allow get: if request.auth != null;
+    }
+    match /plan_people/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && get(/databases/$(database)/documents/plan_config/main).data.open == true
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'self', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 40
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^05[0-9]{8}$')
+        && request.resource.data.self == true
+        && request.resource.data.at == request.time;
+    }
+    match /plan_items/{id} {
+      allow read: if request.auth != null
+        && (resource.data.pub == true || resource.data.o == request.auth.uid);
+      allow update: if request.auth != null && exists(person(request.auth.uid)) && (
+        (resource.data.pub == true && resource.data.o == '' && resource.data.done == false
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['o', 'on'])
+          && request.resource.data.o == request.auth.uid
+          && request.resource.data.on == get(person(request.auth.uid)).data.name)
+        || (resource.data.o == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'doneAt'])
+          && request.resource.data.done is bool
+          && (request.resource.data.doneAt == null || request.resource.data.doneAt == request.time))
+        || (resource.data.o == request.auth.uid && resource.data.done == false
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['o', 'on'])
+          && request.resource.data.o == '' && request.resource.data.on == '')
+      );
+    }
+  }
+}
